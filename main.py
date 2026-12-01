@@ -44,14 +44,15 @@ def A(b,w,k,s,v):
  if was or c:k|=BI[t]
  return b,w,k
 def E(b,w,k,s):
- m=0;p=0
+ m=0;p=0;y=0;o=b|w
  for v,z in((b,1),(w,-1)):
   while v:
    x=v&-v;q=x.bit_length()-1;v^=x
-   t=KP[q] if z>0 else KP[31-q];u=MP[q] if z>0 else MP[31-q]
-   if k&BI[q]:m+=z*KV;p+=z*t
-   else:m+=z*100;p+=z*u
- n=(b|w).bit_count();r=m+p+int(m*(24-n)/96)
+   j=q if z>0 else 31-q;t=KP[j];u=MP[j]
+   if k&BI[q]:m+=z*KV;p+=z*t;D=(0,1,2,3)
+   else:m+=z*100;p+=z*u;D=(0,1)if z>0 else(2,3)
+   for d in D:y+=z*((n:=ST[q*4+d])>=0 and not o>>n&1)
+ n=o.bit_count();r=m+p+3*y+int(m*(24-n)/96)
  return r if s==0 else -r
 X=Exception
 def S(b,w,k,s,q,g,d,a,be,y):
@@ -95,7 +96,7 @@ def S(b,w,k,s,q,g,d,a,be,y):
 def R(b,w,k,s,q,g):
  global N,BD
  if len(TT)>250000:TT.clear()
- n=(b|w).bit_count();BD=8000 if n<9 else 16000 if n<17 else 12000
+ n=(b|w).bit_count();BD=14000 if n<9 else 16000 if n<17 else 9000;BD//=1+(g>140)
  v,_=G(b,w,k,s)
  if len(v)==1:return v[0]
  v.sort(key=lambda mv:(mv[1].bit_count(),mv[2]),reverse=True)
